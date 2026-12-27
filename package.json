@@ -22,7 +22,7 @@
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/supabase-js": "^2.119.0",
     "@tailwindcss/vite": "^4.3.3",
-    "@vitejs/plugin-react": "^6.1.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "mammoth": "^1.13.1",
