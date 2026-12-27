@@ -1,0 +1,15 @@
+services:
+  ollama:
+    image: ollama/ollama:0.40.26
+    volumes: ["ollama:/root/.ollama"]
+    restart: unless-stopped
+  gate:            # rejects requests without the secret token
+    image: caddy:2.11.9-alpine
+    environment: { AI_TOKEN: "${AI_TOKEN:?set AI_TOKEN in .env}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    restart: unless-stopped
+  tunnel:          # public HTTPS address, no open ports (URL changes on restart)
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate --url http://gate:8080
+    restart: unless-stopped
+volumes: { ollama: {} }
