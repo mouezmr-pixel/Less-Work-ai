@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* Light architectural office palette */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --mute: #526074;
+
+  --brand: #1b3a6b;
+  --brand-hover: #152e55;
+  --brand-text: #1b3a6b;
+  --brand-ink: #ffffff;
+  --brand-soft: #edf3fc;
+  --brand-soft-ink: #1b3a6b;
+
+  --ok: #15803d;
+  --ok-bg: #f0fdf4;
+  --ok-line: #bbf7d0;
+
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+
+  --bad: #b91c1c;
+  --bad-ink: #ffffff;
+  --bad-bg: #fef2f2;
+  --bad-line: #fecaca;
+
+  --info: #1b3a6b;
+  --info-bg: #f1f5f9;
+  --info-line: #cbd5e1;
+
+  --shadow-tint: rgba(15, 23, 42, 0.06);
+  --shadow-elevated: 0 8px 24px -4px rgba(15, 23, 42, 0.1), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+
+  /* Z-index scale */
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Neutral dark surfaces (#181818, #1F1F1F, #272727, #313131) */
+  --bg: #181818;
+  --surface: #1F1F1F;
+  --surface-subtle: #272727;
+  --line: #313131;
+  --ink: #f4f4f5;
+  --mute: #a1a1aa;
+
+  --brand: #3563b8;
+  --brand-hover: #2c55a0;
+  --brand-text: #7ba6f7;
+  --brand-ink: #ffffff;
+  --brand-soft: #272727;
+  --brand-soft-ink: #93b7f9;
+
+  --ok: #4ade80;
+  --ok-bg: #192b20;
+  --ok-line: #23422f;
+
+  --warn: #fbbf24;
+  --warn-bg: #2b2314;
+  --warn-line: #47381c;
+
+  --bad: #f87171;
+  --bad-ink: #181818;
+  --bad-bg: #2d1919;
+  --bad-line: #4a2323;
+
+  --info: #7ba6f7;
+  --info-bg: #272727;
+  --info-line: #313131;
+
+  --shadow-tint: rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 12px 28px -4px rgba(0, 0, 0, 0.5), 0 4px 10px -2px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #181818;
+    --surface: #1F1F1F;
+    --surface-subtle: #272727;
+    --line: #313131;
+    --ink: #f4f4f5;
+    --mute: #a1a1aa;
+
+    --brand: #3563b8;
+    --brand-hover: #2c55a0;
+    --brand-text: #7ba6f7;
+    --brand-ink: #ffffff;
+    --brand-soft: #272727;
+    --brand-soft-ink: #93b7f9;
+
+    --ok: #4ade80;
+    --ok-bg: #192b20;
+    --ok-line: #23422f;
+
+    --warn: #fbbf24;
+    --warn-bg: #2b2314;
+    --warn-line: #47381c;
+
+    --bad: #f87171;
+    --bad-ink: #181818;
+    --bad-bg: #2d1919;
+    --bad-line: #4a2323;
+
+    --info: #7ba6f7;
+    --info-bg: #272727;
+    --info-line: #313131;
+
+    --shadow-tint: rgba(0, 0, 0, 0.35);
+    --shadow-elevated: 0 12px 28px -4px rgba(0, 0, 0, 0.5), 0 4px 10px -2px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[dir="ltr"],
+:root:lang(fr) {
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    background-color: var(--bg);
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-text);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shadow-tinted {
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    color-scheme: light !important;
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-subtle: #f8fafc !important;
+    --line: #cbd5e1 !important;
+    --ink: #0f172a !important;
+    --mute: #475569 !important;
+    --brand: #1b3a6b !important;
+    --brand-text: #1b3a6b !important;
+    --brand-ink: #ffffff !important;
+    --brand-soft: #edf3fc !important;
+    --brand-soft-ink: #1b3a6b !important;
+    --ok: #15803d !important;
+    --ok-bg: #f0fdf4 !important;
+    --ok-line: #bbf7d0 !important;
+    --warn: #b45309 !important;
+    --warn-bg: #fffbeb !important;
+    --warn-line: #fde68a !important;
+    --bad: #b91c1c !important;
+    --bad-bg: #fef2f2 !important;
+    --bad-line: #fecaca !important;
+    --shadow-tint: none !important;
+    --shadow-elevated: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Printed reports: A4 with our own margins. A zero page margin also removes the browser's own date/title header and footer. */
+@page report {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  .print-report {
+    page: report;
+    padding: 14mm !important;
+  }
+}

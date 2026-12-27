@@ -1,0 +1,7 @@
+:8080 {
+	@ok header Authorization "Bearer {$AI_TOKEN}"
+	handle @ok {
+		reverse_proxy ollama:11434
+	}
+	respond 401
+}
