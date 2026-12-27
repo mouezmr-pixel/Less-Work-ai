@@ -4,7 +4,7 @@ services:
     name: less-work-trial
     branch: ai-trial
     runtime: node
-    plan: starter            # the free plan sleeps after inactivity (the first request then takes ~1 minute)
+    plan: free               # free plan sleeps after 15 min inactivity (~1 min cold start)
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
